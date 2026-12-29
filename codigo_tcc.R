@@ -37,7 +37,7 @@ library(tidyverse)   # manipulação de dados e gráficos
 library(gridExtra)   # organização dos boxplots
 library(corrplot)    # correlograma
 library(car)         # VIF e teste de Levene
-library(lmtest)      # testes de Breusch-Pagan e Durbin-Watson
+library(lmtest)      # teste de Breusch-Pagan
 library(cluster)     # coeficiente de silhueta
 library(factoextra)  # visualização dos grupos
 
@@ -132,7 +132,6 @@ summary(modelo_padronizado)
 
 # 3.4 Diagnóstico dos resíduos do modelo final
 bptest(modelo_final)                    # Breusch-Pagan: homocedasticidade
-dwtest(modelo_final)                    # Durbin-Watson: autocorrelação
 shapiro.test(residuals(modelo_final))   # Shapiro-Wilk: normalidade
 
 
@@ -265,7 +264,6 @@ summary(modelo_anova)
 
 # Pressupostos da ANOVA
 leveneTest(modelo_anova)                # homogeneidade de variâncias
-dwtest(modelo_anova)                    # autocorrelação
 shapiro.test(residuals(modelo_anova))   # normalidade
 
 # Teste não paramétrico de Kruskal-Wallis
